@@ -70,16 +70,24 @@ function ProjectCard({
   project: Project
   onThumbnailClick: () => void
 }) {
+  const handleThumbnailClick = () => {
+    if (project.liveUrl) {
+      window.open(project.liveUrl, '_blank', 'noopener,noreferrer')
+    } else {
+      onThumbnailClick()
+    }
+  }
+
   return (
     <article className="project-card">
       <button
         type="button"
         className="project-card__thumbnail"
-        onClick={onThumbnailClick}
-        aria-label={`View ${project.title} gallery`}
+        onClick={handleThumbnailClick}
+        aria-label={project.liveUrl ? `Open ${project.title} live demo` : `View ${project.title} gallery`}
       >
         <img src={project.thumbnail} alt={project.title} loading="lazy" />
-        <span className="project-card__view-hint">View gallery</span>
+        <span className="project-card__view-hint">{project.liveUrl ? 'View demo' : 'View gallery'}</span>
       </button>
       <div className="project-card__info">
         <h3 className="project-card__title">{project.title}</h3>

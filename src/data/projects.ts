@@ -11,6 +11,7 @@ export interface Project {
   tech: string[]
   thumbnail: string
   images: ProjectImage[]
+  liveUrl?: string
 }
 
 const base = '/'
@@ -83,5 +84,19 @@ export const corporateProjects: Project[] = [
   },
 ]
 
-// Add your personal projects here
-export const personalProjects: Project[] = []
+export const personalProjects: Project[] = [
+  {
+    id: 'ambagan-app',
+    title: 'Ambagan App',
+    problem:
+      'When a group of people pool money together for a trip or event, it\'s hard to track who spent what, on which categories, and whether the shared fund is running low.',
+    solution:
+      'A central place to log expenses per member and category (Food, Transport, Accommodation, etc.), track a shared fund pool, summarize spending at a glance, and support multiple groups — each with its own members, expenses, and fund pool.',
+    tech: ['React', 'TypeScript', 'Vite', 'PHP', 'MySQL', 'Docker'],
+    thumbnail: img('Ambagan%20App/ambagan-home.png'),
+    images: [
+      { src: img('Ambagan%20App/ambagan-home.png'), caption: 'Home — select your group' },
+    ],
+    liveUrl: 'https://ambagan.jetglomar.dev/',
+  },
+]
